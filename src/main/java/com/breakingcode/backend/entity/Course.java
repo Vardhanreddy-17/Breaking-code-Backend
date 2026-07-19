@@ -36,6 +36,7 @@ public class Course extends BaseEntity {
             orphanRemoval = true,
             fetch = FetchType.LAZY
     )
+    @OrderBy("displayOrder ASC")
     @Builder.Default
     private List<Section> sections = new ArrayList<>();
 }

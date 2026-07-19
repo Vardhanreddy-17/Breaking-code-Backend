@@ -31,6 +31,7 @@ public class Section extends BaseEntity {
             orphanRemoval = true,
             fetch = FetchType.LAZY
     )
+    @OrderBy("displayOrder ASC")
     @Builder.Default
     private List<Topic> topics = new ArrayList<>();
 }

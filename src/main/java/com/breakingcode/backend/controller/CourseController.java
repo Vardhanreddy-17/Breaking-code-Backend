@@ -3,6 +3,7 @@ package com.breakingcode.backend.controller;
 import com.breakingcode.backend.dto.request.CreateCourseRequest;
 import com.breakingcode.backend.dto.request.UpdateCourseRequest;
 import com.breakingcode.backend.dto.response.ApiResponse;
+import com.breakingcode.backend.dto.response.CourseDetailsResponse;
 import com.breakingcode.backend.dto.response.CourseResponse;
 import com.breakingcode.backend.service.CourseService;
 import jakarta.validation.Valid;
@@ -122,4 +123,20 @@ public class CourseController {
                         .build()
         );
     }
+
+    @GetMapping("/{courseId}")
+    public ResponseEntity<ApiResponse<CourseDetailsResponse>> getCourseDetails(
+            @PathVariable Long courseId) {
+
+        CourseDetailsResponse response = courseService.getCourseDetails(courseId);
+
+        return ResponseEntity.ok(
+                ApiResponse.<CourseDetailsResponse>builder()
+                        .success(true)
+                        .message("Course fetched successfully")
+                        .data(response)
+                        .build()
+        );
+    }
+
 }

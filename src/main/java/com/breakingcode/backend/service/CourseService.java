@@ -2,6 +2,7 @@ package com.breakingcode.backend.service;
 
 import com.breakingcode.backend.dto.request.CreateCourseRequest;
 import com.breakingcode.backend.dto.request.UpdateCourseRequest;
+import com.breakingcode.backend.dto.response.CourseDetailsResponse;
 import com.breakingcode.backend.dto.response.CourseResponse;
 
 import java.util.List;
@@ -21,4 +22,6 @@ public interface CourseService {
     CourseResponse publishCourse(Long id);
 
     CourseResponse unpublishCourse(Long id);
+
+    CourseDetailsResponse getCourseDetails(Long courseId);
 }

@@ -2,6 +2,7 @@ package com.breakingcode.backend.service.impl;
 
 import com.breakingcode.backend.dto.request.CreateCourseRequest;
 import com.breakingcode.backend.dto.request.UpdateCourseRequest;
+import com.breakingcode.backend.dto.response.CourseDetailsResponse;
 import com.breakingcode.backend.dto.response.CourseResponse;
 import com.breakingcode.backend.entity.Course;
 import com.breakingcode.backend.exception.ResourceNotFoundException;
@@ -92,5 +93,14 @@ public class CourseServiceImpl implements CourseService {
         return courseRepository.findById(id)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Course not found with id : " + id));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CourseDetailsResponse getCourseDetails(Long courseId) {
+
+        Course course = getCourseEntity(courseId);
+
+        return courseMapper.toDetailsResponse(course);
     }
 }

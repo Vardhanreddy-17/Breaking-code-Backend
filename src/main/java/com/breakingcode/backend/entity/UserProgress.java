@@ -3,6 +3,8 @@ package com.breakingcode.backend.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -28,4 +30,6 @@ public class UserProgress extends BaseEntity {
     @Builder.Default
     @Column(nullable = false)
     private Boolean completed = false;
+
+    private LocalDateTime completedAt;
 }
