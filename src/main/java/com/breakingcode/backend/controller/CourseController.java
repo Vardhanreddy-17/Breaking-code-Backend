@@ -5,6 +5,7 @@ import com.breakingcode.backend.dto.request.UpdateCourseRequest;
 import com.breakingcode.backend.dto.response.ApiResponse;
 import com.breakingcode.backend.dto.response.CourseDetailsResponse;
 import com.breakingcode.backend.dto.response.CourseResponse;
+import com.breakingcode.backend.dto.response.PageResponse;
 import com.breakingcode.backend.service.CourseService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -96,16 +97,22 @@ public class CourseController {
     }
 
     @GetMapping("/courses")
-    public ResponseEntity<ApiResponse<List<CourseResponse>>> getAllCourses() {
+    public ResponseEntity<ApiResponse<PageResponse<CourseResponse>>> getCourses(
 
-        List<CourseResponse> response = courseService.getAllCourses();
+            @RequestParam(defaultValue = "0") int page,
+
+            @RequestParam(defaultValue = "10") int size,
+
+            @RequestParam(required = false) String keyword) {
+
+        PageResponse<CourseResponse> response =
+                courseService.getCourses(page, size, keyword);
 
         return ResponseEntity.ok(
-                ApiResponse.<List<CourseResponse>>builder()
-                        .success(true)
-                        .message("Courses fetched successfully")
-                        .data(response)
-                        .build()
+                ApiResponse.success(
+                        response,
+                        "Courses fetched successfully"
+                )
         );
     }
 
@@ -124,7 +131,7 @@ public class CourseController {
         );
     }
 
-    @GetMapping("/{courseId}")
+    @GetMapping("/course/{courseId}")
     public ResponseEntity<ApiResponse<CourseDetailsResponse>> getCourseDetails(
             @PathVariable Long courseId) {
 

@@ -4,6 +4,7 @@ import com.breakingcode.backend.dto.request.CreateCourseRequest;
 import com.breakingcode.backend.dto.request.UpdateCourseRequest;
 import com.breakingcode.backend.dto.response.CourseDetailsResponse;
 import com.breakingcode.backend.dto.response.CourseResponse;
+import com.breakingcode.backend.dto.response.PageResponse;
 
 import java.util.List;
 
@@ -24,4 +25,10 @@ public interface CourseService {
     CourseResponse unpublishCourse(Long id);
 
     CourseDetailsResponse getCourseDetails(Long courseId);
+
+    PageResponse<CourseResponse> getCourses(
+            int page,
+            int size,
+            String keyword
+    );
 }
