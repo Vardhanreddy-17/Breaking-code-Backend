@@ -7,6 +7,8 @@ import com.breakingcode.backend.dto.response.AuthResponse;
 
 public interface AuthenticationService {
 
+    void sendSignupOtp(String email);
+
     AuthResponse signup(SignupRequest request);
 
     AuthResponse login(LoginRequest request);

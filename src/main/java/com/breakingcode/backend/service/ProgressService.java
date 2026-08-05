@@ -1,6 +1,6 @@
 package com.breakingcode.backend.service;
 
-import com.breakingcode.backend.dto.request.CourseProgressResponse;
+import com.breakingcode.backend.dto.response.CourseProgressResponse;
 import com.breakingcode.backend.dto.response.ProgressResponse;
 
 public interface ProgressService {

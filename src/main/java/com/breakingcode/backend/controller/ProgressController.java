@@ -1,6 +1,6 @@
 package com.breakingcode.backend.controller;
 
-import com.breakingcode.backend.dto.request.CourseProgressResponse;
+import com.breakingcode.backend.dto.response.CourseProgressResponse;
 import com.breakingcode.backend.dto.response.ApiResponse;
 import com.breakingcode.backend.dto.response.ProgressResponse;
 import com.breakingcode.backend.service.ProgressService;

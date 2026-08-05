@@ -11,6 +11,7 @@ import com.breakingcode.backend.exception.UnauthorizedException;
 import com.breakingcode.backend.repository.UserRepository;
 import com.breakingcode.backend.service.AuthenticationService;
 import com.breakingcode.backend.service.JwtService;
+import com.breakingcode.backend.service.OtpService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -25,6 +26,16 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
+    private final OtpService otpService;
+
+    @Override
+    public void sendSignupOtp(String email) {
+        if (userRepository.existsByEmail(email.trim().toLowerCase())) {
+            throw new EmailAlreadyExistsException("Email already registered");
+        }
+        otpService.sendSignupOtp(email);
+    }
+
 
     @Override
     public AuthResponse signup(SignupRequest request) {

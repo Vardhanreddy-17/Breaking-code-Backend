@@ -6,6 +6,7 @@ import com.breakingcode.backend.entity.User;
 import com.breakingcode.backend.entity.UserProgress;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -20,4 +21,5 @@ public interface UserProgressRepository extends JpaRepository<UserProgress, Long
             Course course
     );
 
+    List<UserProgress> findByUserAndCompletedTrueAndTopicSectionCourse(User user, Course course);
 }

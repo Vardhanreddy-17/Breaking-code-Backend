@@ -1,6 +1,6 @@
 package com.breakingcode.backend.service.impl;
 
-import com.breakingcode.backend.dto.request.CourseProgressResponse;
+import com.breakingcode.backend.dto.response.CourseProgressResponse;
 import com.breakingcode.backend.dto.response.ProgressResponse;
 import com.breakingcode.backend.entity.Course;
 import com.breakingcode.backend.entity.Topic;
@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -85,22 +86,38 @@ public class ProgressServiceImpl implements ProgressService {
                 topicRepository.countBySectionCourse(course);
 
         long completedTopics =
-                progressRepository
-                        .countByUserAndCompletedTrueAndTopicSectionCourse(user, course);
+                progressRepository.countByUserAndCompletedTrueAndTopicSectionCourse(user, course);
 
         double percentage = totalTopics == 0
                 ? 0.0
                 : ((double) completedTopics / totalTopics) * 100;
+
         if (totalTopics > 0) {
             percentage = Math.round(percentage * 100.0) / 100.0;
         }
+
+        List<Long> completedTopicIds =
+                progressRepository
+                        .findByUserAndCompletedTrueAndTopicSectionCourse(user, course)
+                        .stream()
+                        .map(progress -> progress.getTopic().getId())
+                        .toList();
 
         return CourseProgressResponse.builder()
                 .courseId(courseId)
                 .totalTopics((int) totalTopics)
                 .completedTopics((int) completedTopics)
                 .progressPercentage(percentage)
+                .completedTopicIds(completedTopicIds)
                 .build();
+    }
+
+    private Course getCourse(Long courseId) {
+
+        return courseRepository.findById(courseId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Course not found with id : " + courseId));
     }
 
     private User getCurrentUser() {
@@ -113,6 +130,7 @@ public class ProgressServiceImpl implements ProgressService {
         return userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("User not found"));
+
     }
 
     private Topic getTopic(Long topicId) {
@@ -121,14 +139,8 @@ public class ProgressServiceImpl implements ProgressService {
                 .orElseThrow(() ->
                         new ResourceNotFoundException(
                                 "Topic not found with id : " + topicId));
+
     }
 
-    private Course getCourse(Long courseId) {
-
-        return courseRepository.findById(courseId)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException(
-                                "Course not found with id : " + courseId));
-    }
 
 }
